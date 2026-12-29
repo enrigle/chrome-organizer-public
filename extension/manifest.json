@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Organizer",
+  "version": "0.1.0",
+  "description": "Organize a folder with an agent, watching every tool call.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyr2770zir8wkwPzAwLfGW39VszmI72KL14TCynUEtpYO8qr3wGwV41tORzO/Ao1x1G5pHZETY915FJRqTvuxGvkKL/OtJ1riwmqtWOUwQ6LJLd5Yl7cZYpAOcvDyGgL8tkduk/+uEmN43gxEiEwoSLmuv3qAajr/+O8yKqkT2VcZN6VRoRhYBJBVWMLkd/q1RakcZnRcWZfRko3lGWyPgEI8KPzl+e3L3nuyhsH5Zy43wuwZQjzyijBEV/bOEpi9h/cEsQnWg/DFGTWtzUof86fKYrBLGL44x0m2xrzzzq4U+hd3DVlHr51r0nkNYvld008IQr3Ckhf7PjTOfvy7xQIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": ["sidePanel", "nativeMessaging", "bookmarks", "readingList"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Chrome Organizer" }
+}

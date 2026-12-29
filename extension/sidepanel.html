@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chrome Organizer</title>
+<style>
+  body { font: 13px/1.4 system-ui, sans-serif; margin: 12px; color: #1d1d1f; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  input[type=text], select, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 5px; }
+  .row { display: flex; gap: 6px; }
+  .row input { flex: 1; }
+  button { font: inherit; padding: 5px 10px; }
+  #pins { border: 1px solid #ccc; padding: 6px; max-height: 160px; overflow: auto; }
+  #pins label { font-weight: normal; margin: 2px 0; }
+  #status { margin: 10px 0; color: #555; }
+  #status.error { color: #b00020; }
+  #activity { padding-left: 18px; font-family: ui-monospace, monospace; font-size: 11px; }
+  #activity li { margin: 2px 0; word-break: break-all; }
+  #activity li.running { color: #a15c00; }
+  #activity li.done { color: #1d6b2a; }
+  #activity li.turn { color: #1d1d1f; font-family: system-ui, sans-serif; font-weight: 600; margin-top: 8px; }
+  .row textarea { flex: 1; }
+  #planBox { border: 2px solid #1d6b2a; padding: 8px; margin: 8px 0; }
+  #planText { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 11px; }
+  #summary { white-space: pre-wrap; background: #f5f5f7; padding: 8px; }
+</style>
+</head>
+<body>
+  <label for="target">Target</label>
+  <select id="target">
+    <option value="files">Files</option>
+    <option value="bookmarks">Bookmarks</option>
+    <option value="readinglist">Reading List</option>
+  </select>
+
+  <div id="dirRow">
+    <label for="dir">Folder</label>
+    <input id="dir" type="text" spellcheck="false">
+  </div>
+  <p><button id="load">Load folders</button></p>
+
+  <label id="pinsLabel">Pinned folders</label>
+  <div id="pins">Load folders first.</div>
+
+  <label for="request">Request (optional for Organize, needed for Refine)</label>
+  <textarea id="request" rows="2" placeholder="e.g. group invoices by year"></textarea>
+
+  <p class="row">
+    <button id="organize" disabled>Organize</button>
+    <button id="refine" disabled title="Already organized: only apply the request, no flattening">Refine</button>
+    <button id="stop" disabled>Stop</button>
+    <button id="undo">Undo conversation</button>
+  </p>
+  <div id="status">Keep this panel open while a run is in progress.</div>
+
+  <div id="planBox" hidden>
+    <div id="planText"></div>
+    <p class="row"><button id="apply">Apply</button><button id="cancel">Cancel</button></p>
+  </div>
+
+  <ol id="activity"></ol>
+  <div id="summary"></div>
+
+  <label for="chat">Chat (Files, Reading List: refine the result · Bookmarks: change the plan before Apply)</label>
+  <div class="row">
+    <textarea id="chat" rows="2" disabled placeholder="e.g. merge Photos into Media"></textarea>
+    <button id="send" disabled>Send</button>
+  </div>
+  <script src="sidepanel.js" type="module"></script>
+</body>
+</html>

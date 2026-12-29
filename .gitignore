@@ -1,0 +1,6 @@
+node_modules/
+state/
+.env
+scratch/
+rules.txt
+taxonomy.txt
